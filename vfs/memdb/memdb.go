@@ -159,14 +159,18 @@ func (m *memFile) truncate(size int64) error {
 		base := size / sectorSize
 		rest := size % sectorSize
 		if rest != 0 {
-			clear((*m.data[base])[rest:])
+			for i := rest; i < sectorSize; i++ {
+				m.data[base][i] = 0
+			}
 		}
 	}
 	sectors := divRoundUp(size, sectorSize)
 	for sectors > int64(len(m.data)) {
 		m.data = append(m.data, new([sectorSize]byte))
 	}
-	clear(m.data[sectors:])
+	for i := sectors; i < int64(len(m.data)); i++ {
+		m.data[i] = nil
+	}
 	m.data = m.data[:sectors]
 	m.size = size
 	return nil

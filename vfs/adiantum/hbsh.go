@@ -154,7 +154,9 @@ func (h *hbshFile) WriteAt(p []byte, off int64) (n int, err error) {
 				// A partially written block can't be decrypted,
 				// and is as good as corrupt.
 				// Either way, zero pad the file to the next block size.
-				clear(data)
+				for i := range data {
+					data[i] = 0
+				}
 			} else {
 				data = h.hbsh.Decrypt(h.block[:], h.tweak[:])
 			}
@@ -185,7 +187,10 @@ func (h *hbshFile) Truncate(size int64) error {
 }
 
 func (h *hbshFile) SectorSize() int {
-	return max(h.File.SectorSize(), blockSize)
+	if n := h.File.SectorSize(); n > blockSize {
+		return n
+	}
+	return blockSize
 }
 
 func (h *hbshFile) DeviceCharacteristics() vfs.DeviceCharacteristic {

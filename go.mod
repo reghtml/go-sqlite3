@@ -1,6 +1,6 @@
 module github.com/ncruces/go-sqlite3
 
-go 1.21
+go 1.20
 
 require (
 	github.com/ncruces/julianday v1.0.0

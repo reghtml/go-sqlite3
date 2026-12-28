@@ -161,7 +161,9 @@ func (s *vfsShm) shmUnmap(delete bool) {
 	for _, r := range s.regions {
 		r.Unmap()
 	}
-	clear(s.regions)
+	for i := range s.regions {
+		s.regions[i] = nil
+	}
 	s.regions = s.regions[:0]
 
 	// Close the file.

@@ -186,7 +186,9 @@ func vfsRead(ctx context.Context, mod api.Module, pFile, zBuf uint32, iAmt int32
 	if err != io.EOF {
 		return vfsErrorCode(err, _IOERR_READ)
 	}
-	clear(buf[n:])
+	for i := n; i < len(buf); i++ {
+		buf[i] = 0
+	}
 	return _IOERR_SHORT_READ
 }
 

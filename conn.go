@@ -358,7 +358,10 @@ func progressCallback(ctx context.Context, mod api.Module, pDB uint32) (interrup
 //
 // https://sqlite.org/c3ref/busy_timeout.html
 func (c *Conn) BusyTimeout(timeout time.Duration) error {
-	ms := min((timeout+time.Millisecond-1)/time.Millisecond, math.MaxInt32)
+	ms := (timeout + time.Millisecond - 1) / time.Millisecond
+	if ms > math.MaxInt32 {
+		ms = math.MaxInt32
+	}
 	r := c.call("sqlite3_busy_timeout", uint64(c.handle), uint64(ms))
 	return c.error(r)
 }

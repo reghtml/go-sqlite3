@@ -174,7 +174,10 @@ func osLockErrorCode(err error, def _ErrorCode) _ErrorCode {
 
 func osSleep(d time.Duration) {
 	if d > 0 {
-		period := max(1, d/(5*time.Millisecond))
+		period := d / (5 * time.Millisecond)
+		if period < 1 {
+			period = 1
+		}
 		if period < 16 {
 			windows.TimeBeginPeriod(uint32(period))
 		}

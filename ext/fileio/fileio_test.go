@@ -79,3 +79,11 @@ func Test_readfile(t *testing.T) {
 		})
 	}
 }
+
+// min 兼容 Go 1.20 的测试输出长度限制。
+func min(a, b int) int {
+	if a < b {
+		return a
+	}
+	return b
+}
