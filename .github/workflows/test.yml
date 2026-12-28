@@ -135,7 +135,7 @@ jobs:
     - uses: actions/setup-go@v5
       with: { go-version: stable }
 
-    - uses: docker/setup-qemu-action@v3
+    - uses: docker/setup-qemu-action@v4
 
     - name: Test 386
       run: GOARCH=386 go test -v -short ./...
